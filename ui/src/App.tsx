@@ -13,6 +13,9 @@ const SignUpPage = lazy(() => import("@/pages/SignUpPage"));
 const DashboardPage = lazy(() => import("@/pages/DashboardPage"));
 const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+const PromptTemplatesPage = lazy(
+  () => import("@/pages/PromptTemplatesPage"),
+);
 
 // Query client with sensible defaults
 const queryClient = new QueryClient({
@@ -89,6 +92,10 @@ function AppRoutes() {
         >
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route
+            path="/prompt-templates"
+            element={<PromptTemplatesPage />}
+          />
         </Route>
 
         {/* Redirects and fallback */}

@@ -10,6 +10,7 @@ import authRoutes from "./routes/auth.js";
 import usersRoutes from "./routes/users.js";
 import rolesRoutes from "./routes/roles.js";
 import auditLogsRoutes from "./routes/audit-logs.js";
+import promptTemplatesRoutes from "./routes/prompt-templates.js";
 import { requestLogger, errorLogger } from "./middleware/logging.js";
 import { csrfProtection } from "./middleware/csrf.js";
 import logger from "./utils/logger.js";
@@ -126,6 +127,7 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/users", usersRoutes);
 app.use("/api/v1/roles", rolesRoutes);
 app.use("/api/v1/audit-logs", auditLogsRoutes);
+app.use("/api/v1/prompt-templates", promptTemplatesRoutes);
 
 // ---------------------------------------------------------------------------
 // Error handling
