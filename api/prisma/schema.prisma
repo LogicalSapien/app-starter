@@ -144,3 +144,52 @@ model AuditLog {
   @@index([userId, action])
   @@map("audit_logs")
 }
+
+// ---------------------------------------------------------------------------
+// Prompt Management
+// ---------------------------------------------------------------------------
+
+model PromptTemplate {
+  id           String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name         String                @map("name") @db.VarChar(200)
+  version      Int                   @default(1) @map("version")
+  content      String                @map("content")
+  description  String?               @map("description")
+  label        String                @default("draft") @map("label") @db.VarChar(50)
+  isActive     Boolean               @default(true) @map("is_active")
+  abWeight     Int                   @default(100) @map("ab_weight")
+  usageCount   Int                   @default(0) @map("usage_count")
+  miscInfo     Json?                 @map("misc_info")
+  reviewStatus String?               @default("none") @map("review_status") @db.VarChar(30)
+  approvedBy   String?               @map("approved_by") @db.Uuid
+  approvedAt   DateTime?             @map("approved_at")
+  reviewNotes  String?               @map("review_notes")
+  createdBy    String?               @map("created_by") @db.Uuid
+  updatedBy    String?               @map("updated_by") @db.Uuid
+  createdAt    DateTime              @default(now()) @map("created_at")
+  updatedAt    DateTime              @updatedAt @map("updated_at")
+  usages       PromptTemplateUsage[]
+
+  @@unique([name, version])
+  @@index([name, label])
+  @@index([name, isActive])
+  @@index([createdAt])
+  @@index([reviewStatus])
+  @@map("prompt_templates")
+}
+
+model PromptTemplateUsage {
+  id         String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  templateId String         @map("template_id") @db.Uuid
+  jobId      String?        @map("job_id") @db.Uuid
+  agentName  String         @map("agent_name") @db.VarChar(50)
+  promptRole String         @default("system") @map("prompt_role") @db.VarChar(50)
+  createdAt  DateTime       @default(now()) @map("created_at")
+  template   PromptTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@index([templateId])
+  @@index([jobId])
+  @@index([createdAt])
+  @@index([templateId, createdAt])
+  @@map("prompt_template_usages")
+}

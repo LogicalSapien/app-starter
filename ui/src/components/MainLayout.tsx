@@ -6,12 +6,14 @@ import {
   HomeIcon,
   UserCircleIcon,
   ArrowRightOnRectangleIcon,
+  DocumentTextIcon,
 } from "@heroicons/react/24/outline";
 import { useAuth } from "@/contexts/AuthContext";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: HomeIcon },
   { name: "Profile", href: "/profile", icon: UserCircleIcon },
+  { name: "Prompts", href: "/prompt-templates", icon: DocumentTextIcon },
 ];
 
 export default function MainLayout() {
