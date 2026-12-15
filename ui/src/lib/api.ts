@@ -91,3 +91,34 @@ export class ApiError extends Error {
 }
 
 export const api = new ApiClient(config.apiUrl);
+
+// ── Prompt Templates API ────────────────────────────────────────────────────
+
+const PT = "/api/v1/prompt-templates";
+
+export const promptTemplatesApi = {
+  list: (params?: { name?: string; label?: string; isActive?: string }) => {
+    const q = new URLSearchParams(params as Record<string, string>).toString();
+    return api.get(`${PT}${q ? `?${q}` : ""}`);
+  },
+  names: () => api.get(`${PT}/names`),
+  analytics: () => api.get(`${PT}/analytics`),
+  versions: (name: string) => api.get(`${PT}/versions/${name}`),
+  getById: (id: string) => api.get(`${PT}/${id}`),
+  create: (data: Record<string, unknown>) => api.post(PT, data),
+  update: (id: string, data: Record<string, unknown>) =>
+    api.put(`${PT}/${id}`, data),
+  promote: (id: string, archiveOthers = true) =>
+    api.post(`${PT}/${id}/promote`, { archiveOthers }),
+  clone: (id: string) => api.post(`${PT}/${id}/clone`),
+  remove: (id: string) => api.delete(`${PT}/${id}`),
+  diff: (fromId: string, toId: string) =>
+    api.get(`${PT}/${fromId}/diff?compareTo=${toId}`),
+  rollback: (name: string) => api.post(`${PT}/rollback/${name}`),
+  submitReview: (id: string) => api.post(`${PT}/${id}/submit-review`),
+  approve: (id: string, notes?: string) =>
+    api.post(`${PT}/${id}/approve`, { notes }),
+  reject: (id: string, notes: string) =>
+    api.post(`${PT}/${id}/reject`, { notes }),
+  abResults: (name: string) => api.get(`${PT}/ab-results/${name}`),
+};
